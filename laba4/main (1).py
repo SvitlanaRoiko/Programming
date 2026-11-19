@@ -15,5 +15,25 @@ from work_datetime import show_today
 from work_os import show_current_folder
 from work_json import json_example
 
+
+def main():
+    print(get_website_status("https://www.google.com"))
+    show_colored_text()
+    print(create_image())
+    print(make_qr("https://www.google.com"))
+    print(numpy_sum())
+    print(colored_output())
+    print(smile())
+    print(big_text("LAB 4"))
+    print(fake_person())
+    print(progress_bar())
+
+    print(show_sqrt(16))
+    print(random_number())
+    print(show_today())
+    print(show_current_folder())
+    print(json_example())
+
+
 if __name__ == "__main__":
     main()
