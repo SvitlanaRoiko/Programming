@@ -38,7 +38,7 @@ def find_word(category: str, letter: str, used: set) -> str | None:
 # Обробка натискання на кнопку категорії
 @router.callback_query(F.data.startswith("cat:"))
 async def start_game(callback: CallbackQuery):
-    category = callback.data.split(":")[1]          # "cat:animals" -> "animals"
+    category = callback.data.split(":")[1]          
     used = set()
     bot_word = random.choice(CATEGORIES[category])  # бот починає гру
     used.add(bot_word.lower())
@@ -69,14 +69,14 @@ async def player_turn(message: Message):
     game = games[user_id]
     word = message.text.strip()
 
-    # 1. Слово має починатися на потрібну букву
+    # Слово має починатися на потрібну букву
     if word[0].lower() != game["last_letter"]:
         await message.answer(
             f"❌ Слово має починатися на «{game['last_letter'].upper()}»!"
         )
         return
 
-    # 2. Слово не повинно повторюватися
+    # Слово не повинно повторюватися
     if word.lower() in game["used"]:
         await message.answer("❌ Це слово вже було! Спробуй інше.")
         return
@@ -84,7 +84,7 @@ async def player_turn(message: Message):
     game["used"].add(word.lower())
     letter = last_letter(word)  # на цю букву бот шукає своє слово
 
-    # 3. Хід бота
+    # Хід бота
     bot_word = find_word(game["category"], letter, game["used"])
     if bot_word is None:
         await message.answer(
@@ -104,7 +104,7 @@ async def player_turn(message: Message):
     )
 
 
-# Команда завершення гри
+# Завершення гри
 @router.message(Command("end"))
 async def cmd_end(message: Message):
     if message.from_user.id in games:
