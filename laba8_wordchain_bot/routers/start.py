@@ -4,7 +4,7 @@ from aiogram.filters import Command, CommandStart
 
 router = Router()
 
-# Повертає клавіатуру з вибором категорії (дані без класів — рядки через двокрапку)
+# Повертає клавіатуру з вибором категорії 
 def category_keyboard():
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="🌍 Країни", callback_data="cat:countries")],
